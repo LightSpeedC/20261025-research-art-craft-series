@@ -12,6 +12,7 @@ ArtCraft は、AI 画像・動画制作のオープンソース デスクトッ�
 
 - [ArtCraft の調査](notes/01_research/r261025-01-ArtCraft.md)
 - [ArtCraft Launcher の調査](notes/01_research/r261025-02-ArtCraft-Launcher.md)
+- [PhotoCraft の調査](notes/01_research/r261025-03-PhotoCraft.md)
 
 ## 2. Craft Series (調査対象)
 
@@ -45,7 +46,7 @@ ArtCraft は、AI 画像・動画制作のオープンソース デスクトッ�
 ## 3. 今後の資料
 
 - [ArtCraft Launcher の調査 (済)](notes/01_research/r261025-02-ArtCraft-Launcher.md)
-- PhotoCraft の調査
+- [PhotoCraft の調査 (済)](notes/01_research/r261025-03-PhotoCraft.md)
 - VectorCraft の調査
 - FilmCraft の調査
 - LightCraft の調査
