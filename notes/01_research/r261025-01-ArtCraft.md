@@ -59,7 +59,7 @@ ArtCraft 自身のほか Grok ・ Midjourney ・ Sora ・ World Labs。ArtCraft 
 
 報道では、ArtCraft は 2 つの意味で使われる。(1) 上記の AI 画像・動画スタジオ。(2) Adobe 製品の代替を狙う無料のオープンソース アプリ群 (Crafting Apps)。後者は PhotoCraft (Photoshop 相当) ・ FilmCraft (Premiere 相当) ・ LightCraft (Lightroom 相当) などで、Rust 製とされる。Launcher の README は対応 OS を macOS ・ Windows ・ Linux ・ FreeBSD ・ Web とし、状態は early alpha と書く。
 
-storytold の org には Craft 系のリポジトリが多数あり (2026-12-21 確認)、Craft App の本数は報道の値より多い。Launcher の README は PhotoCraft ・ LightCraft ・ FilmCraft ・ DesignCraft ・ VectorCraft ・ PdfCraft ・ EffectCraft ・ AniCraft ・ WordCraft ・ DeckCraft ・ GridCraft ・ CADCraft ・ SoundCraft ・ FigCraft ・ Craft Anything ・ TextureCraft ・ MaterialCraft の 17 本を挙げ、コミュニティ製の SolidCraft ・ MailCraft ・ NoteCraft を加える。SolidCraft ・ MailCraft ・ NoteCraft は org に同名のリポジトリが無かった (404)。
+storytold の org には Craft 系のリポジトリが多数あり (2026-12-21 確認)、Craft App の本数は報道の値より多い。Launcher の README は PhotoCraft ・ LightCraft ・ FilmCraft ・ DesignCraft ・ VectorCraft ・ PdfCraft ・ EffectCraft ・ AniCraft ・ WordCraft ・ DeckCraft ・ GridCraft ・ CADCraft ・ SoundCraft ・ FigCraft ・ Craft Anything ・ TextureCraft ・ MaterialCraft の 17 本を挙げ、コミュニティ製の SolidCraft ・ MailCraft ・ NoteCraft を加える。SolidCraft ・ MailCraft ・ NoteCraft はコミュニティ製で、storytold ではなく別の組織のリポジトリにある。
 
 > [!NOTE]
 > **未解決。** アプリの一覧は Launcher の README を基準にしたが、各アプリの実際の状態 (リリースの有無・完成度) は未確認。報道の 7 本 ・ 13 本の食い違いは、報道の時期と対象の違いと見られるが、確かめていない。

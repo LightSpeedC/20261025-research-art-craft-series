@@ -11,6 +11,7 @@ ArtCraft は、AI 画像・動画制作のオープンソース デスクトッ�
 ## 1. 01_research 調査
 
 - [ArtCraft の調査](notes/01_research/r261025-01-ArtCraft.md)
+- [ArtCraft Launcher の調査](notes/01_research/r261025-02-ArtCraft-Launcher.md)
 
 ## 2. Craft Series (調査対象)
 
@@ -33,14 +34,17 @@ ArtCraft は、AI 画像・動画制作のオープンソース デスクトッ�
 | TextureCraft | 未確認 (3D テクスチャペイント) | [storytold/texturecraft](https://github.com/storytold/texturecraft) |
 | MaterialCraft | 未確認 (ノードベースのマテリアル設計) | [storytold/materialcraft](https://github.com/storytold/materialcraft) |
 | Craft Anything | 未確認 (ソフトの仕組みを理解し、自分で作る) | [storytold/craft-anything](https://github.com/storytold/craft-anything) |
+| FontCraft | 未確認 (フォントの閲覧・比較・管理) | [storytold/fontcraft](https://github.com/storytold/fontcraft) |
+| LoopCraft | 未確認 (ビートとパターン、曲) | [storytold/loopcraft](https://github.com/storytold/loopcraft) |
+| StencilCraft | 未確認 (ステンシルの設計と切り出しの準備) | [storytold/stencilcraft](https://github.com/storytold/stencilcraft) |
 | ArtCraft Launcher | 代替なし (各アプリの導入と更新) | [storytold/craft-launcher](https://github.com/storytold/craft-launcher) |
 | ArtCraft | 代替なし (AI 画像・動画スタジオ) | [storytold/artcraft](https://github.com/storytold/artcraft) |
 
-出典: [craftsuite.net](https://craftsuite.net/) ・ [Windows Mode](https://www.windowsmode.com/?p=47621) ・ [storytold/craft-launcher の README](https://github.com/storytold/craft-launcher) (2026-12-21 確認)。Launcher の README は、Craft App Suite として PhotoCraft から MaterialCraft までの 17 本と、コミュニティ製の SolidCraft ・ MailCraft ・ NoteCraft を挙げる。このうち AniCraft ・ TextureCraft ・ MaterialCraft ・ Craft Anything は出典の一覧に無い。FigCraft は Windows Mode の一覧に無い。SolidCraft ・ MailCraft ・ NoteCraft は storytold の org に同名のリポジトリが無く (404、2026-12-21 確認)、一覧に載せていない。
+出典: [craftsuite.net](https://craftsuite.net/) ・ [Windows Mode](https://www.windowsmode.com/?p=47621) ・ [storytold/craft-launcher の README](https://github.com/storytold/craft-launcher) (2026-12-21 確認)。Launcher の README は、Craft App Suite として PhotoCraft から MaterialCraft までの 17 本と、コミュニティ製の SolidCraft ・ MailCraft ・ NoteCraft を挙げる。このうち AniCraft ・ TextureCraft ・ MaterialCraft ・ Craft Anything は出典の一覧に無い。FigCraft は Windows Mode の一覧に無い。SolidCraft ・ MailCraft ・ NoteCraft はコミュニティ製で、storytold の org ではなく、それぞれ tangency-labs ・ UCS-Care-Group ・ AlienTechSoftware のリポジトリにある (2026-12-21 確認)。この表は storytold の Craft App に絞っている。
 
 ## 3. 今後の資料
 
-- ArtCraft Launcher の調査
+- [ArtCraft Launcher の調査 (済)](notes/01_research/r261025-02-ArtCraft-Launcher.md)
 - PhotoCraft の調査
 - VectorCraft の調査
 - FilmCraft の調査
@@ -58,5 +62,8 @@ ArtCraft は、AI 画像・動画制作のオープンソース デスクトッ�
 - TextureCraft の調査
 - MaterialCraft の調査
 - Craft Anything の調査
+- FontCraft の調査
+- LoopCraft の調査
+- StencilCraft の調査
 
 [親サイトへ戻る](../)

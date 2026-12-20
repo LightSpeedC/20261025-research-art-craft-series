@@ -1,0 +1,156 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no">
+<title>ArtCraft Launcher の調査 - 20261025-research-art-craft-series</title>
+<style>
+:root{--navy1:#12224d;--navy2:#2f5fbf;--ink:#1c2330;--line:#d9dfe8;--code-bg:#f4f6fa;--accent:#12224d;--accent2:#2f5fbf;--soft:#f2f5fb;}
+body{margin:0;background:#fff;color:#1c2330;font:15.5px/1.85 "Segoe UI","Yu Gothic UI",sans-serif;}
+.titlebar{background:linear-gradient(135deg,#12224d,#2f5fbf);color:#fff;padding:34px 30px 30px;}
+.titlebar .inner,.wrap,footer .inner{max-width:1600px;margin:0 auto;}
+.wrap{padding:0 30px;}
+.titlebar h1{font-size:1.8em;margin:0 0 6px;color:#fff;}
+.titlebar .lead,.titlebar .date{font-size:.85em;color:#e6ecfa;}
+.back-home{display:inline-block;margin-top:18px;padding:3px 14px;line-height:1;vertical-align:middle;border-radius:6px;background:linear-gradient(100deg,#12224d,#2f5fbf);color:#fff;text-decoration:none;}
+section{background:linear-gradient(180deg,var(--soft),#fff);padding:4px 26px 26px;margin:34px 0;}
+section h1{background:linear-gradient(100deg,var(--accent),var(--accent2));color:#fff;padding:14px 20px;margin:26px 0 20px;border-radius:8px;font-size:1.4em;box-shadow:0 2px 6px rgba(0,0,0,.18);}
+h2{border-left:6px solid var(--accent);background:linear-gradient(90deg,var(--soft),#fff);color:var(--accent);padding:6px 12px;margin:30px 0 12px;font-size:1.15em;}
+.tablewrap{overflow-x:auto;}
+table{border-collapse:separate;border-spacing:0;border-radius:8px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.12);background:#fff;color:#1c2330;}
+th{background:linear-gradient(100deg,var(--accent),var(--accent2));color:#fff;padding:9px 12px;text-align:left;}
+td{padding:9px 12px;vertical-align:top;border-top:1px solid #d9dfe8;background:#fff;color:#1c2330;}
+tr:nth-child(even) td{background:#fafbfe;}
+.callout{border-left:6px solid var(--accent);background:linear-gradient(180deg,var(--soft),#fff);color:#1c2330;padding:8px 16px;border-radius:0 8px 8px 0;margin:16px 0;}
+.callout strong{color:var(--accent);}
+a{color:#1a4fa0;background:transparent;}
+.back-home,.back-home svg{color:#fff;}
+footer .back-home{margin-top:0;}
+code{background:#f4f6fa;border:1px solid #d9dfe8;color:#17335f;padding:0 4px;border-radius:4px;}
+footer{padding:18px 30px 30px;background:#fff;color:#1c2330;}
+.ch01{--accent:hsl(280,78%,25%);--accent2:hsl(280,58%,55%);--soft:hsl(280,28%,95%);}
+.ch02{--accent:hsl(210,78%,25%);--accent2:hsl(210,58%,55%);--soft:hsl(210,28%,95%);}
+.ch03{--accent:hsl(140,78%,25%);--accent2:hsl(140,58%,55%);--soft:hsl(140,28%,95%);}
+.ch04{--accent:hsl(70,78%,25%);--accent2:hsl(70,58%,55%);--soft:hsl(70,28%,95%);}
+.ch05{--accent:hsl(0,78%,25%);--accent2:hsl(0,58%,55%);--soft:hsl(0,28%,95%);}
+.toc ol{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:18px 0 0;counter-reset:tocnum;}
+.toc li{counter-increment:tocnum;}
+.toc ol a{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;white-space:normal;width:310px;max-width:100%;box-sizing:border-box;padding:2px 12px;border-radius:6px;font-weight:700;text-decoration:none;background:linear-gradient(100deg,var(--accent,#12224d),var(--accent2,#2f5fbf));color:#fff;}
+.toc ol a::before{content:counter(tocnum) ". ";}
+</style>
+</head>
+<body>
+<div class="titlebar"><div class="inner">
+<h1>ArtCraft Launcher の調査</h1>
+<div class="lead">Craft App Suite を一括で導入・更新するランチャー。Rust 製・早期アルファ</div>
+<div class="date">📅 作成: 2026-12-21 / 更新: 2026-12-21</div>
+</div></div>
+<div class="wrap">
+<a class="back-home" href="../../README.html" title="README へ戻る"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M2 8 8 2l6 6M3.5 7v7h3.5v-4h2v4h3.5V7"/></svg></a>
+
+<nav class="toc"><ol><li class="ch01"><a href="#ch01">ArtCraft Launcher とは</a></li><li class="ch02"><a href="#ch02">導入先と更新</a></li><li class="ch03"><a href="#ch03">配布形式と対応 OS</a></li><li class="ch04"><a href="#ch04">開発と構成</a></li><li class="ch05"><a href="#ch05">Craft App Suite の一覧と出典</a></li></ol></nav>
+
+<section class="ch01" id="ch01">
+<h1>ArtCraft Launcher とは</h1>
+<p>Craft App Suite の各アプリを、一つの窓から導入・起動・更新するデスクトップ向けのランチャー。各アプリは OS ごとに別々のリリースを出すため、ランチャーが対象のビルドを選んでインストールする。ネイティブ UI は egui で作られ、Electron や Web ビューを使わない。メニューバーやシステムトレイに常駐できる。</p>
+<div class="tablewrap"><table>
+<thead><tr><th>項目</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td>リポジトリ</td><td><a href="https://github.com/storytold/craft-launcher">storytold/craft-launcher</a> (2026-12-21 確認: Star 6,192 ・ Fork 1,671 ・ Open issues 1,028)</td></tr>
+<tr><td>作成・最終更新</td><td>作成 2026-10-09 ・ 最終 push 2026-12-19 (GitHub API)</td></tr>
+<tr><td>言語</td><td>Rust (GitHub の言語欄で確認)。Web 版は WebAssembly (trunk でビルド)</td></tr>
+<tr><td>ライセンス</td><td>Apache-2.0 (GitHub API の判定)。リポジトリに <code>LICENSE-APACHE</code> と <code>LICENSE-MIT</code> の両方があり、README は MIT OR Apache-2.0 と書く。ArtCraft 本体と同じく、LICENSE 本文の最終確認は未実施</td></tr>
+<tr><td>版</td><td>最新リリース v0.21.0 (2026-12-14)。直近は v0.20.6 〜 v0.20.9 (2026-11-30 〜 12-09)</td></tr>
+<tr><td>状態</td><td>README の表記は「early alpha」。Issue の報告先は GitHub と Discord</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="ch02" id="ch02">
+<h1>導入先と更新</h1>
+<p>ランチャーは各アプリを、そのシステムで普通に使われる場所へ入れる。公式の配布パッケージを使うため、ランチャーで入れたアプリと手で入れたアプリは同じになる。手で入れたアプリも検出する。</p>
+<div class="tablewrap"><table>
+<thead><tr><th>OS</th><th>導入先</th><th>方法</th></tr></thead>
+<tbody>
+<tr><td>macOS</td><td><code>/Applications/&lt;App&gt;.app</code></td><td>署名・公証済みの DMG からコピー</td></tr>
+<tr><td>Windows</td><td><code>C:\Program Files\ArtCraft\&lt;App&gt;</code></td><td>リリースの MSI を Windows Installer で入れる。新規の導入ごとに管理者権限を求められる。利用者単位で入ったアプリはその場所を維持する</td></tr>
+<tr><td>Linux</td><td><code>/usr/bin</code> ・ <code>/usr/share/applications</code></td><td>.deb (apt) ・ .rpm (dnf・zypper)。無ければ Flatpak、または <code>~/Applications</code> の AppImage</td></tr>
+<tr><td>Linux (Flatpak 版のランチャー)</td><td>ランチャーのサンドボックス内</td><td>ホストに Flatpak が無ければ tarball を展開してサンドボックス内で実行</td></tr>
+<tr><td>FreeBSD</td><td><code>/usr/local</code></td><td>ネイティブ .pkg。対応する古いリリースは tarball</td></tr>
+</tbody></table></div>
+<ul>
+<li>各ダウンロードは、リリースに載る SHA-256 と照合してから入れる。実行中のアプリは置き換えない。</li>
+<li>「Update and restart」で、ランチャー自身も新版に更新して開き直せる。</li>
+<li>ログは各 OS のデータフォルダの <code>logs/artcraft-launcher.log</code> に書く。直近 2 回分を残す。</li>
+</ul>
+</section>
+
+<section class="ch03" id="ch03">
+<h1>配布形式と対応 OS</h1>
+<div class="tablewrap"><table>
+<thead><tr><th>OS</th><th>形式</th><th>備考</th></tr></thead>
+<tbody>
+<tr><td>Windows 10・11</td><td>x64 ・ arm64 ・ x86 の MSI と portable zip</td><td>MSI は利用者単位で入り、管理者権限は不要</td></tr>
+<tr><td>macOS 11 以降</td><td>aarch64 ・ x86_64 ・ universal の DMG</td><td>Apple silicon と Intel</td></tr>
+<tr><td>Linux (glibc 2.35 以上)</td><td>AppImage ・ .deb ・ .rpm ・ Flatpak ・ tar.gz</td><td>x86_64 と aarch64。RISC-V は .deb ・ .rpm ・ tar.gz (glibc 2.39 以上)</td></tr>
+<tr><td>FreeBSD 15.1 以上</td><td>.pkg ・ tar.gz</td><td>x86_64 と aarch64</td></tr>
+<tr><td>Web (WebAssembly)</td><td>静的サイトの zip</td><td>アプリのカタログを表示。インストールはデスクトップ版のみ</td></tr>
+</tbody></table></div>
+<p>Windows では、MSI 版と portable 版のどちらにも対応する。Linux のトレイアイコンは StatusNotifierItem の規格に従い、GNOME では AppIndicator 拡張が要る。</p>
+<p>UI は英語を含む 15 言語 (日本語を含む)。既定は OS の言語に従い、設定で変えられる。</p>
+</section>
+
+<section class="ch04" id="ch04">
+<h1>開発と構成</h1>
+<h2>ビルド</h2>
+<p>Rust 1.90 以上が要る。デスクトップ版は <code>cargo run --release -p artcraft-launcher</code>、CI 相当の検査は <code>cargo xtask ci</code>。Nix の開発シェルもある (実験的)。</p>
+<h2>リポジトリの構成 (直下)</h2>
+<p><code>apps/</code> ・ <code>crates/</code> ・ <code>assets/</code> ・ <code>docs/</code> ・ <code>packaging/</code> ・ <code>xtask/</code> ・ <code>.github/</code> ほか。AI エージェント向けに <code>AGENTS.md</code> と <code>CLAUDE.md</code> がある。</p>
+<h2>ローカルのミラー</h2>
+<p>Craft App の作業コピーを隣に置き、<code>cargo xtask local sync</code> と <code>cargo xtask local serve</code> で、手元のビルドを配るミラーを作れる。<code>local-mirror</code> の機能を付けたビルドだけがこのミラーを参照する。</p>
+<h2>未確認</h2>
+<div class="callout"><p><strong>未確認。</strong> 実際に導入・更新を動かしての試験は、この調査では行っていない。Windows での MSI 導入の挙動、Craft App の導入の成否は、README の記述のみに基づく。</p></div>
+</section>
+
+<section class="ch05" id="ch05">
+<h1>Craft App Suite の一覧と出典</h1>
+<p>Launcher の README が挙げる一覧 (2026-12-21 確認)。「未確認」は Launcher の README に説明が無く、この調査では確かめていないもの。</p>
+<div class="tablewrap"><table>
+<thead><tr><th>アプリ</th><th>用途 (README の記載)</th><th>リポジトリ</th></tr></thead>
+<tbody>
+<tr><td>PhotoCraft</td><td>画像編集。レイヤー・マスク・文字・PSD</td><td>storytold/photocraft</td></tr>
+<tr><td>VectorCraft</td><td>ベクターイラスト</td><td>storytold/vectorcraft</td></tr>
+<tr><td>FilmCraft</td><td>動画編集・色・音</td><td>storytold/filmcraft</td></tr>
+<tr><td>LightCraft</td><td>写真のライブラリと RAW 現像</td><td>storytold/lightcraft</td></tr>
+<tr><td>PdfCraft</td><td>PDF の閲覧・整理・保護</td><td>storytold/pdfcraft</td></tr>
+<tr><td>EffectCraft</td><td>モーショングラフィックス・合成</td><td>storytold/effectcraft</td></tr>
+<tr><td>AniCraft</td><td>未確認 (README の表に記載あり)</td><td>storytold/anicraft</td></tr>
+<tr><td>DesignCraft</td><td>未確認 (README の表に記載あり)</td><td>storytold/designcraft</td></tr>
+<tr><td>FigCraft</td><td>未確認 (README の表に記載あり)</td><td>storytold/figcraft</td></tr>
+<tr><td>WordCraft</td><td>未確認 (README の表に記載あり)</td><td>storytold/wordcraft</td></tr>
+<tr><td>SoundCraft</td><td>未確認 (README の表に記載あり)</td><td>storytold/soundcraft</td></tr>
+<tr><td>DeckCraft</td><td>未確認 (README の表に記載あり)</td><td>storytold/deckcraft</td></tr>
+<tr><td>CADCraft</td><td>未確認 (README の表に記載あり)</td><td>storytold/cadcraft</td></tr>
+<tr><td>GridCraft</td><td>未確認 (README の表に記載あり)</td><td>storytold/gridcraft</td></tr>
+<tr><td>TextureCraft</td><td>未確認 (README の表に記載あり)</td><td>storytold/texturecraft</td></tr>
+<tr><td>MaterialCraft</td><td>未確認 (README の表に記載あり)</td><td>storytold/materialcraft</td></tr>
+<tr><td>Craft Anything</td><td>ソフトの仕組みを見て、自分で作る</td><td>storytold/craft-anything</td></tr>
+<tr><td>FontCraft</td><td>フォントの閲覧・比較・管理</td><td>storytold/fontcraft</td></tr>
+<tr><td>LoopCraft</td><td>ビートとパターン、曲</td><td>storytold/loopcraft</td></tr>
+<tr><td>StencilCraft</td><td>ステンシルの設計と切り出しの準備</td><td>storytold/stencilcraft</td></tr>
+<tr><td>ArtCraft</td><td>AI による画像・動画制作</td><td>storytold/artcraft</td></tr>
+<tr><td>SolidCraft (コミュニティ)</td><td>パラメトリック 3D CAD (Tangency Labs)</td><td>tangency-labs/solidcraft</td></tr>
+<tr><td>MailCraft (コミュニティ)</td><td>メール・予定・連絡先 (UCS Labs)</td><td>UCS-Care-Group/mailcraft</td></tr>
+<tr><td>NoteCraft (コミュニティ)</td><td>ローカルのノート。OneNote の取り込み (AlienTech Software)</td><td>AlienTechSoftware/notecraft</td></tr>
+</tbody></table></div>
+<p>README は、各アプリの配布の有無は案件ごとに変わると注記している。コミュニティ製の 3 本は storytold の org には無く、別の組織のリポジトリ。</p>
+<h2>出典</h2>
+<ul>
+<li><a href="https://github.com/storytold/craft-launcher">storytold/craft-launcher</a> (README・リリース・ライセンス。2026-12-21 確認)</li>
+<li><a href="https://getartcraft.com/apps">getartcraft.com/apps</a> (README からの参照先。未確認)</li>
+</ul>
+</section>
+<a class="back-home" href="../../README.html" title="README へ戻る"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M2 8 8 2l6 6M3.5 7v7h3.5v-4h2v4h3.5V7"/></svg></a>
+</div>
+</body>
+</html>
