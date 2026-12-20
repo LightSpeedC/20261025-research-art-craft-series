@@ -45,7 +45,7 @@ footer{padding:18px 30px 30px;background:#fff;color:#1c2330;}
 <div class="titlebar"><div class="inner">
 <h1>ArtCraft の調査</h1>
 <div class="lead">AI 画像・動画制作のオープンソース デスクトップアプリ ArtCraft と、同名で語られるシリーズの整理</div>
-<div class="date">📅 作成: 2026-10-25 / 更新: 2026-10-25</div>
+<div class="date">📅 作成: 2026-10-25 / 更新: 2026-12-21</div>
 </div></div>
 <div class="wrap">
 <a class="back-home" href="../../README.html" title="README へ戻る"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M2 8 8 2l6 6M3.5 7v7h3.5v-4h2v4h3.5V7"/></svg></a>
@@ -58,14 +58,14 @@ footer{padding:18px 30px 30px;background:#fff;color:#1c2330;}
 <div class="tablewrap"><table>
 <thead><tr><th>項目</th><th>内容</th></tr></thead>
 <tbody>
-<tr><td>リポジトリ</td><td><a href="https://github.com/storytold/artcraft">storytold/artcraft</a> (Star 約 36.3k ・ Fork 約 5.7k。取得時点)</td></tr>
+<tr><td>リポジトリ</td><td><a href="https://github.com/storytold/artcraft">storytold/artcraft</a> (Star 約 44.0k。2026-12-21 確認 / 取得時点は約 36.3k)</td></tr>
 <tr><td>公式サイト</td><td><a href="https://getartcraft.com/">getartcraft.com</a> (Windows ・ macOS の安定版)</td></tr>
-<tr><td>主な言語</td><td>Rust (リポジトリの構成から推測。GitHub の言語欄は空)。<code>frontend</code> ディレクトリあり</td></tr>
-<tr><td>ライセンス</td><td>MIT または Apache-2.0 のデュアル (リポジトリの記載)。サードパーティ素材は NOTICE を参照</td></tr>
-<tr><td>版</td><td>0.41.0 (2026-09-26 リリース、紹介サイトの記載)。Linux はソースからビルド</td></tr>
+<tr><td>主な言語</td><td>Rust (GitHub の言語欄で確認)。<code>frontend</code> ディレクトリあり</td></tr>
+<tr><td>ライセンス</td><td>Apache-2.0 (GitHub API の license 欄で確認。README の記載とは未照合)。サードパーティ素材は NOTICE を参照</td></tr>
+<tr><td>版</td><td>最新リリースは artcraft-v0.41.1 (2026-11-07、GitHub Releases で確認)。Linux はソースからビルド</td></tr>
 <tr><td>作者</td><td>ソフトウェア技術者の Brandon Thomas (報道による。AI 支援で Rust 実装したと述べている)</td></tr>
 </tbody></table></div>
-<div class="callout"><p><strong>情報の食い違い。</strong> 紹介サイトは版番号に 0.41.0 と 0.42.0 の両方を載せ、ライセンスも Apache-2.0 と MIT OR Apache-2.0 が混在している。リポジトリの LICENSE と Releases を一次情報として確かめる必要がある。</p></div>
+<div class="callout"><p><strong>情報の食い違い (一部解消)。</strong> 紹介サイトは版番号に 0.42.0 を載せるが、GitHub Releases の最新は 0.41.1 で、0.42.0 は確認できていない。ライセンスは GitHub API が Apache-2.0 と返す一方、launcher など他リポジトリの README は MIT OR Apache-2.0 と書く。LICENSE ファイルの本文で最終確認が要る。</p></div>
 </section>
 
 <section class="ch02" id="ch02">
@@ -95,8 +95,9 @@ footer{padding:18px 30px 30px;background:#fff;color:#1c2330;}
 
 <section class="ch04" id="ch04">
 <h1>同名のシリーズ (Crafting Apps)</h1>
-<p>報道では、ArtCraft は 2 つの意味で使われる。(1) 上記の AI 画像・動画スタジオ。(2) Adobe 製品の代替を狙う無料のオープンソース アプリ群 (Crafting Apps)。後者は PhotoCraft (Photoshop 相当) ・ FilmCraft (Premiere 相当) ・ LightCraft (Lightroom 相当) などで、Rust 製、Windows ・ macOS ・ Linux 対応、オフラインでアカウント不要とされる。いずれも初期のアルファ段階。</p>
-<div class="callout"><p><strong>未解決。</strong> アプリ数は報道で 7 本と 13 本に割れている。シリーズの一覧と各アプリの状態は、次の調査で一次情報から確かめる。</p></div>
+<p>報道では、ArtCraft は 2 つの意味で使われる。(1) 上記の AI 画像・動画スタジオ。(2) Adobe 製品の代替を狙う無料のオープンソース アプリ群 (Crafting Apps)。後者は PhotoCraft (Photoshop 相当) ・ FilmCraft (Premiere 相当) ・ LightCraft (Lightroom 相当) などで、Rust 製とされる。Launcher の README は対応 OS を macOS ・ Windows ・ Linux ・ FreeBSD ・ Web とし、状態は early alpha と書く。</p>
+<p>storytold の org には Craft 系のリポジトリが多数あり (2026-12-21 確認)、Craft App の本数は報道の値より多い。Launcher の README は PhotoCraft ・ LightCraft ・ FilmCraft ・ DesignCraft ・ VectorCraft ・ PdfCraft ・ EffectCraft ・ AniCraft ・ WordCraft ・ DeckCraft ・ GridCraft ・ CADCraft ・ SoundCraft ・ FigCraft ・ Craft Anything ・ TextureCraft ・ MaterialCraft の 17 本を挙げ、コミュニティ製の SolidCraft ・ MailCraft ・ NoteCraft を加える。SolidCraft ・ MailCraft ・ NoteCraft は org に同名のリポジトリが無かった (404)。</p>
+<div class="callout"><p><strong>未解決。</strong> アプリの一覧は Launcher の README を基準にしたが、各アプリの実際の状態 (リリースの有無・完成度) は未確認。報道の 7 本 ・ 13 本の食い違いは、報道の時期と対象の違いと見られるが、確かめていない。</p></div>
 </section>
 
 <section class="ch05" id="ch05">

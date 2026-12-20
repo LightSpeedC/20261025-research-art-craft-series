@@ -2,7 +2,7 @@
 
 AI 画像・動画制作のオープンソース デスクトップアプリ ArtCraft と、同名で語られるシリーズの整理
 
-> 📅 作成: 2026-10-25 / 更新: 2026-10-25
+> 📅 作成: 2026-10-25 / 更新: 2026-12-21
 
 [README へ戻る](../../README.md)
 
@@ -18,15 +18,15 @@ ArtCraft は、アーティスト・デザイナー・映像制作者向けの�
 
 | 項目 | 内容 |
 |---|---|
-| リポジトリ | [storytold/artcraft](https://github.com/storytold/artcraft) (Star 約 36.3k ・ Fork 約 5.7k。取得時点) |
+| リポジトリ | [storytold/artcraft](https://github.com/storytold/artcraft) (Star 約 44.0k。2026-12-21 確認 / 取得時点は約 36.3k) |
 | 公式サイト | [getartcraft.com](https://getartcraft.com/) (Windows ・ macOS の安定版) |
-| 主な言語 | Rust (リポジトリの構成から推測。GitHub の言語欄は空)。`frontend` ディレクトリあり |
-| ライセンス | MIT または Apache-2.0 のデュアル (リポジトリの記載)。サードパーティ素材は NOTICE を参照 |
-| 版 | 0.41.0 (2026-09-26 リリース、紹介サイトの記載)。Linux はソースからビルド |
+| 主な言語 | Rust (GitHub の言語欄で確認)。`frontend` ディレクトリあり |
+| ライセンス | Apache-2.0 (GitHub API の license 欄で確認。README の記載とは未照合)。サードパーティ素材は NOTICE を参照 |
+| 版 | 最新リリースは artcraft-v0.41.1 (2026-11-07、GitHub Releases で確認)。Linux はソースからビルド |
 | 作者 | ソフトウェア技術者の Brandon Thomas (報道による。AI 支援で Rust 実装したと述べている) |
 
 > [!NOTE]
-> **情報の食い違い。** 紹介サイトは版番号に 0.41.0 と 0.42.0 の両方を載せ、ライセンスも Apache-2.0 と MIT OR Apache-2.0 が混在している。リポジトリの LICENSE と Releases を一次情報として確かめる必要がある。
+> **情報の食い違い (一部解消)。** 紹介サイトは版番号に 0.42.0 を載せるが、GitHub Releases の最新は 0.41.1 で、0.42.0 は確認できていない。ライセンスは GitHub API が Apache-2.0 と返す一方、launcher など他リポジトリの README は MIT OR Apache-2.0 と書く。LICENSE ファイルの本文で最終確認が要る。
 
 ## 2. 機能とモデル
 
@@ -57,10 +57,12 @@ ArtCraft 自身のほか Grok ・ Midjourney ・ Sora ・ World Labs。ArtCraft 
 
 ## 4. 同名のシリーズ (Crafting Apps)
 
-報道では、ArtCraft は 2 つの意味で使われる。(1) 上記の AI 画像・動画スタジオ。(2) Adobe 製品の代替を狙う無料のオープンソース アプリ群 (Crafting Apps)。後者は PhotoCraft (Photoshop 相当) ・ FilmCraft (Premiere 相当) ・ LightCraft (Lightroom 相当) などで、Rust 製、Windows ・ macOS ・ Linux 対応、オフラインでアカウント不要とされる。いずれも初期のアルファ段階。
+報道では、ArtCraft は 2 つの意味で使われる。(1) 上記の AI 画像・動画スタジオ。(2) Adobe 製品の代替を狙う無料のオープンソース アプリ群 (Crafting Apps)。後者は PhotoCraft (Photoshop 相当) ・ FilmCraft (Premiere 相当) ・ LightCraft (Lightroom 相当) などで、Rust 製とされる。Launcher の README は対応 OS を macOS ・ Windows ・ Linux ・ FreeBSD ・ Web とし、状態は early alpha と書く。
+
+storytold の org には Craft 系のリポジトリが多数あり (2026-12-21 確認)、Craft App の本数は報道の値より多い。Launcher の README は PhotoCraft ・ LightCraft ・ FilmCraft ・ DesignCraft ・ VectorCraft ・ PdfCraft ・ EffectCraft ・ AniCraft ・ WordCraft ・ DeckCraft ・ GridCraft ・ CADCraft ・ SoundCraft ・ FigCraft ・ Craft Anything ・ TextureCraft ・ MaterialCraft の 17 本を挙げ、コミュニティ製の SolidCraft ・ MailCraft ・ NoteCraft を加える。SolidCraft ・ MailCraft ・ NoteCraft は org に同名のリポジトリが無かった (404)。
 
 > [!NOTE]
-> **未解決。** アプリ数は報道で 7 本と 13 本に割れている。シリーズの一覧と各アプリの状態は、次の調査で一次情報から確かめる。
+> **未解決。** アプリの一覧は Launcher の README を基準にしたが、各アプリの実際の状態 (リリースの有無・完成度) は未確認。報道の 7 本 ・ 13 本の食い違いは、報道の時期と対象の違いと見られるが、確かめていない。
 
 ## 5. 出典
 

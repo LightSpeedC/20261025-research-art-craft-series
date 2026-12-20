@@ -2,7 +2,7 @@
 
 オープンソースの AI 画像・動画アプリ ArtCraft と、同名のシリーズ (Crafting Apps) を調べる
 
-> 📅 作成: 2026-10-25 / 更新: 2026-10-25
+> 📅 作成: 2026-10-25 / 更新: 2026-12-21
 
 [親サイトへ戻る](../)
 
@@ -29,10 +29,14 @@ ArtCraft は、AI 画像・動画制作のオープンソース デスクトッ�
 | CADCraft | Autodesk AutoCAD | [storytold/cadcraft](https://github.com/storytold/cadcraft) |
 | SoundCraft | Avid Pro Tools (録音・ミキシング用 DAW) | [storytold/soundcraft](https://github.com/storytold/soundcraft) |
 | FigCraft | Figma | [storytold/figcraft](https://github.com/storytold/figcraft) |
+| AniCraft | 未確認 (2D アニメーション編集) | [storytold/anicraft](https://github.com/storytold/anicraft) |
+| TextureCraft | 未確認 (3D テクスチャペイント) | [storytold/texturecraft](https://github.com/storytold/texturecraft) |
+| MaterialCraft | 未確認 (ノードベースのマテリアル設計) | [storytold/materialcraft](https://github.com/storytold/materialcraft) |
+| Craft Anything | 未確認 (ソフトの仕組みを理解し、自分で作る) | [storytold/craft-anything](https://github.com/storytold/craft-anything) |
 | ArtCraft Launcher | 代替なし (各アプリの導入と更新) | [storytold/craft-launcher](https://github.com/storytold/craft-launcher) |
 | ArtCraft | 代替なし (AI 画像・動画スタジオ) | [storytold/artcraft](https://github.com/storytold/artcraft) |
 
-出典: [craftsuite.net](https://craftsuite.net/) ・ [Windows Mode](https://www.windowsmode.com/?p=47621)。アプリ数は出典で 12 本 (Crafting Apps) ・ 13 本 ・ 15 本 (Launcher と ArtCraft を含む) と揃わない。FigCraft は Windows Mode の一覧に無い。
+出典: [craftsuite.net](https://craftsuite.net/) ・ [Windows Mode](https://www.windowsmode.com/?p=47621) ・ [storytold/craft-launcher の README](https://github.com/storytold/craft-launcher) (2026-12-21 確認)。Launcher の README は、Craft App Suite として PhotoCraft から MaterialCraft までの 17 本と、コミュニティ製の SolidCraft ・ MailCraft ・ NoteCraft を挙げる。このうち AniCraft ・ TextureCraft ・ MaterialCraft ・ Craft Anything は出典の一覧に無い。FigCraft は Windows Mode の一覧に無い。SolidCraft ・ MailCraft ・ NoteCraft は storytold の org に同名のリポジトリが無く (404、2026-12-21 確認)、一覧に載せていない。
 
 ## 3. 今後の資料
 
@@ -50,5 +54,9 @@ ArtCraft は、AI 画像・動画制作のオープンソース デスクトッ�
 - CADCraft の調査
 - SoundCraft の調査
 - FigCraft の調査
+- AniCraft の調査
+- TextureCraft の調査
+- MaterialCraft の調査
+- Craft Anything の調査
 
 [親サイトへ戻る](../)
